@@ -141,6 +141,19 @@
             </div>
           </li>
 
+
+          <li class="nav-item dropdown {% if request.path|slice:':13' == '/Postulantes/' %}active{% endif %} px-lg-4">
+            <a class="nav-link dropdown-toggle text-uppercase text-expanded" href="#"
+              id="navbarDropdownMenuLink5" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Postulantes
+            </a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink5">
+              <a class="dropdown-item" href="{% url 'Pcrud' %}">CRUD</a>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="{% url 'ListaPostulante' %}">Listado</a>
+            </div>
+          </li>
+
         </ul>
 
       </div>

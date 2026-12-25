@@ -1,0 +1,61 @@
+from django.urls import path
+from . import views
+
+
+urlpatterns = [
+    path(
+        "Crud/",
+        views.postulantecrud,
+        name="Pcrud"
+    ),
+    path(
+        "Crud/CrearPostulante/",
+        views.crearpostulante,
+        name="CrearPostulante"
+    ),
+    path(
+        "Crud/EditarPostulante/<id>",
+        views.editarpostulante,
+        name="EditarPostulante"
+    ),
+    path(
+        "Crud/EliminarPostulante/<id>",
+        views.eliminarpostulante,
+        name="EliminarPostulante"
+    ),
+    path(
+        "Crud/EntrevistasXPostulante/<id>",
+        views.entrevistasxpostulante,
+        name="EntrevistasXPostulante"
+    ),
+    path(
+        "Crud/EntrevistasXPostulante/CrearEntrevista/<id>",
+        views.crearentrevista,
+        name="CrearEntrevista"
+    ),
+    path(
+        "Crud/EntrevistasXPostulante/EditarEntrevista/<ide>/<idp>",
+        views.editarentrevista,
+        name="EditarEntrevista"
+    ),
+    path(
+        "Crud/EntrevistasXPostulante/EliminarEntrevista/<ide>/<idp>",
+        views.eliminarentrevista,
+        name="EliminarEntrevista"
+    ),
+    path(
+        "ListaPostulante/",
+        views.listarpostulante,
+        name="ListaPostulante"
+    ),
+    path(
+        "cv/<idpostulante>/",
+        views.cv,
+        name="cv"
+    ),
+    path(
+        "ListaEntrevistas/<idp>/<apynom>",
+        views.listaentrevistas,
+        name="ListaEntrevistas"
+    ),
+]

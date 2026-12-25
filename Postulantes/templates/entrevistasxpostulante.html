@@ -1,0 +1,52 @@
+{% extends "Crianzas/base.html" %}
+
+{% load static %}
+
+{% block title %}Entrevistas{% endblock %}
+
+{% block content %}
+
+    <div class="container">
+
+        {% if request.user.is_authenticated %}
+
+            <div class="tabcaption"><a href="{% url 'Pcrud' %}" style="color: white;">GESTION DE POSTULANTES</a>&nbsp;>&nbsp;Entrevistas de {{postulante.apellidoynombre}}</div>
+
+            <div id="stickytab" class="table-responsive">
+                <table class="table table-bordered table-dark table-hover table-fixed">
+                <!-- <table class="table table-sm table-dark table-striped"> -->
+                    <thead>
+                        <tr>
+                            <th scope="col" style="text-align: center; vertical-align: middle;" class="sorting asc">Fecha</th>
+                            <th scope="col" style="text-align: center; vertical-align: middle;">Notas</th>
+                            <th scope="col" style="text-align: center; vertical-align: middle;" colspan="3"><a href="CrearEntrevista/{{postulante.idpostulante}}" class="btn btn-success btn-block">Crear</a></th>
+                        </tr>
+                    </thead>
+                    
+                    <tbody>
+
+                        {% for entrevista in entrevistas %}
+
+                            <tr>
+                                <td data-label="Fecha" style="text-align: left;">{{entrevista.fecha|date:"d/m/Y"}}</th>
+                                <td data-label="Notas" style="text-align: left;">{% if entrevista.notas %}{{entrevista.notas}}{% endif %}</td>
+                                <td data-label="" style="text-align: center;"><a href="EditarEntrevista/{{entrevista.identrevista}}/{{postulante.idpostulante}}" class="btn btn-primary btn-block">Editar</a></td>
+                                <td data-label="" style="text-align: center;"><a href="EliminarEntrevista/{{entrevista.identrevista}}/{{postulante.idpostulante}}" class="btn btn-danger btn-block btnEliminacion">Eliminar</a></td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-danger text-center">Debe iniciar sesión para ver Entrevistas</div>
+
+        {% endif %}
+
+    </div>
+    
+{% endblock %}

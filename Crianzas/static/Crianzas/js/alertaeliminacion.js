@@ -3,25 +3,31 @@
     const btnEliminacion = document.querySelectorAll(".btnEliminacion");
     var ruta = window.location.pathname;
     var mensaje;
-    if (ruta == "/Repartos/Crud/") {
-        mensaje = "Reparto"
+    if (ruta.substring(0, ruta.lastIndexOf('/')) == "/Repartos/Crud") {
+        mensaje = "el Reparto"
     }
-    else if (ruta == "/Cobranzas/Crud/") {
-        mensaje = "Cobranza"
+    else if (ruta.substring(0, ruta.lastIndexOf('/')) == "/Cobranzas/Crud") {
+        mensaje = "la Cobranza"
     }
-    else if (ruta == "/Aportes/Crud/") {
-        mensaje = "Aporte"
+    else if (ruta.substring(0, ruta.lastIndexOf('/')) == "/Aportes/Crud") {
+        mensaje = "el Aporte"
     }
-    else if (ruta == "/Gas/Crud/") {
-        mensaje = "Consumo de Gas"
+    else if (ruta.substring(0, ruta.lastIndexOf('/')) == "/Gas/Crud") {
+        mensaje = "el Consumo de Gas"
     }
-    else if (ruta == "/Electricidad/Crud/") {
-        mensaje = "Consumo de Electricidad"
+    else if (ruta.substring(0, ruta.lastIndexOf('/')) == "/Electricidad/Crud") {
+        mensaje = "el Consumo de Electricidad"
+    }
+    else if (ruta.substring(0, ruta.lastIndexOf('/')) == "/Postulantes/Crud") {
+        mensaje = "el Postulante"
+    }
+    else if (ruta.substring(0, ruta.lastIndexOf('/')) == "/Postulantes/Crud/EntrevistasXPostulante") {
+        mensaje = "la Entrevista"
     }
 
     btnEliminacion.forEach(btn => {
         btn.addEventListener("click", (e) => {
-            const confirmacion = confirm("¿Realmente desea eliminar el " + mensaje + " ?");
+            const confirmacion = confirm("¿Realmente desea eliminar " + mensaje + " ?");
             if (!confirmacion) {
                 e.preventDefault();
             }

@@ -1,0 +1,58 @@
+{% extends "Crianzas/base.html" %}
+
+{% load static %}
+
+{% block title %}Gestión de Postulantes{% endblock %}
+
+{% block content %}
+
+    <div class="container">
+
+        {% if request.user.is_authenticated %}
+
+            <div class="row justify-content-center" style="color: white; font-size:medium;">GESTION DE POSTULANTES</div>
+            <div id="stickytab" class="table-responsive">
+                <table class="table table-sm table-dark table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="text-align: center; vertical-align: middle;" class="sorting asc">Apellido y Nombre</th>
+                            <!-- <th scope="col" style="text-align: center; vertical-align: middle;">DNI</th> -->
+                            <th scope="col" style="text-align: center; vertical-align: middle;">Teléfono</th>
+                            <th scope="col" style="text-align: center; vertical-align: middle;" colspan="3"><a href="CrearPostulante" class="btn btn-success btn-block">Crear</a></th>
+                        </tr>
+                    </thead>
+                    
+                    <tbody>
+
+                        {% for postulantecrud in postulantescrud %}
+
+                            <tr>
+                                <td data-label="Apel y Nom" style="text-align: left;">{{postulantecrud.apellidoynombre}}</th>
+                                <!-- <td data-label="DNI" style="text-align: end;">{% if postulantecrud.dni %}{{postulantecrud.dni}}{% endif %}</td> -->
+                                <td data-label="Teléfono" style="text-align: end;">{{postulantecrud.telefono}}</td>
+                                <!-- <td data-label="CV" style="text-align: center;">
+                                    {% if postulantecrud.cv %}
+                                        <a href="{% url 'cv' postulantecrud.idpostulante %}" style="color: yellowgreen;">Ver CV</a>
+                                    {% endif %}
+                                </td> -->
+                                <td data-label="" style="text-align: center;"><a href="EditarPostulante/{{postulantecrud.idpostulante}}" class="btn btn-primary btn-block">Editar</a></td>
+                                <td data-label="" style="text-align: center;"><a href="EliminarPostulante/{{postulantecrud.idpostulante}}" class="btn btn-danger btn-block btnEliminacion">Eliminar</a></td>
+                                <td data-label="" style="text-align: center;"><a href="EntrevistasXPostulante/{{postulantecrud.idpostulante}}" class="btn btn-secondary btn-block">Entrevistas</a></td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-danger text-center">Debe iniciar sesión para ver Gestión de Postulantes</div>
+
+        {% endif %}
+
+    </div>
+    
+{% endblock %}

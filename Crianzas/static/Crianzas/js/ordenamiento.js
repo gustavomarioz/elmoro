@@ -6,7 +6,11 @@ $(document).ready(() => {
     (ruta.substring(0, ruta.lastIndexOf('/')) == "/Gas/Crud/EditarGas") ||
     (ruta.substring(0, ruta.lastIndexOf('/')) == "/Electricidad/Crud/CrearLuz") ||
     (ruta.substring(0, ruta.lastIndexOf('/')) == "/Electricidad/Crud/EditarLuz") ||
-    (ruta.substring(0, ruta.lastIndexOf('/')) == "/Resultados/ResultadosXCrianza")) {
+    (ruta.substring(0, ruta.lastIndexOf('/')) == "/Resultados/ResultadosXCrianza") ||
+    (ruta.substring(0, ruta.lastIndexOf('/')) == "/Postulantes/Crud/CrearPostulante") ||
+    (ruta.substring(0, ruta.lastIndexOf('/')) == "/Postulantes/Crud/EditarPostulante") ||
+    (ruta.substring(0, ruta.lastIndexOf('/')) == "/Postulantes/Crud/EntrevistasXPostulante/CrearEntrevista") ||
+    (ruta.split("/").slice(0, -2).join("/") == "/Postulantes/Crud/EntrevistasXPostulante/EditarEntrevista")) {
     return
   }
 
@@ -16,12 +20,16 @@ $(document).ready(() => {
         ($(this).index() != 6 || ruta != "/Aportes/Crud/") &&
         ($(this).index() != 5 || ruta != "/Gas/Crud/") &&
         ($(this).index() != 6 || ruta != "/Electricidad/Crud/") &&
+        ($(this).index() != 2 || ruta != "/Postulantes/Crud/") &&
+        ($(this).index() < 5 || ruta != "/Postulantes/ListaPostulante/") &&
         ($(this).index() != 8 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos") &&
         ($(this).index() != 8 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Cobranzas") &&
         ($(this).index() != 10 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Resultados") &&
         ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza") &&
         ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Cobranzas/CobrosXCrianza") &&
-        ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza/CostosXCuenta")) {
+        ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza/CostosXCuenta") &&
+        ($(this).index() < 1 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Postulantes/Crud/EntrevistasXPostulante") &&
+        ($(this).index() < 1 || ruta.split("/").slice(0, -2).join("/") != "/Postulantes/ListaEntrevistas")) {
         $(this).addClass('resaltar');
       }
     }, function () {
@@ -29,12 +37,16 @@ $(document).ready(() => {
         ($(this).index() != 6 || ruta != "/Aportes/Crud/") &&
         ($(this).index() != 5 || ruta != "/Gas/Crud/") &&
         ($(this).index() != 6 || ruta != "/Electricidad/Crud/") &&
+        ($(this).index() != 2 || ruta != "/Postulantes/Crud/") &&
+        ($(this).index() < 5 || ruta != "/Postulantes/ListaPostulante/") &&
         ($(this).index() != 8 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos") &&
         ($(this).index() != 8 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Cobranzas") &&
         ($(this).index() != 10 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Resultados") &&
         ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza") &&
         ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Cobranzas/CobrosXCrianza") &&
-        ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza/CostosXCuenta")) {
+        ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza/CostosXCuenta") &&
+        ($(this).index() < 1 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Postulantes/Crud/EntrevistasXPostulante") &&
+        ($(this).index() < 1 || ruta.split("/").slice(0, -2).join("/") != "/Postulantes/ListaEntrevistas")) {
         $(this).removeClass('resaltar');
       }
     });
@@ -44,12 +56,16 @@ $(document).ready(() => {
         ($(this).index() != 6 || ruta != "/Aportes/Crud/") &&
         ($(this).index() != 5 || ruta != "/Gas/Crud/") &&
         ($(this).index() != 6 || ruta != "/Electricidad/Crud/") &&
+        ($(this).index() != 2 || ruta != "/Postulantes/Crud/") &&
+        ($(this).index() < 5 || ruta != "/Postulantes/ListaPostulante/") &&
         ($(this).index() != 8 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos") &&
         ($(this).index() != 8 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Cobranzas") &&
         ($(this).index() != 10 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Resultados") &&
         ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza") &&
         ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Cobranzas/CobrosXCrianza") &&
-        ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza/CostosXCuenta")) {
+        ($(this).index() != 5 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Costos/CostosXCrianza/CostosXCuenta") &&
+        ($(this).index() < 1 || ruta.substring(0, ruta.lastIndexOf('/')) != "/Postulantes/Crud/EntrevistasXPostulante") &&
+        ($(this).index() < 1 || ruta.split("/").slice(0, -2).join("/") != "/Postulantes/ListaEntrevistas")) {
         var table = $(this).parents('table').eq(0)
         var rows = table.find('tbody tr').toArray().sort(comparer($(this).index()))
         this.asc = !this.asc

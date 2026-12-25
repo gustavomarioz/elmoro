@@ -31,5 +31,6 @@ urlpatterns = [
     path("Repartos/", include("Repartos.urls")),
     path("Aportes/", include("Aportes.urls")),
     path("autenticacion/", include("autenticacion.urls")),
+    path("Postulantes/", include("Postulantes.urls")),
     path("", include("Crianzas.urls")),
 ]

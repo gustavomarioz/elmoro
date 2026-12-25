@@ -1,5 +1,5 @@
 from django import forms
-from .models import Electricidad
+from Electricidad.models import Electricidad
 
 
 class LuzForm(forms.ModelForm):
